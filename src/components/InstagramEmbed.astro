@@ -10,7 +10,7 @@ const { post } = Astro.props;
 const permalink = `https://www.instagram.com/p/${post}/`;
 ---
 
-<section class="mt-16 rounded-3xl border border-line bg-surface p-6 sm:p-8" aria-labelledby="instagram" data-instagram={post}>
+<section class="mt-16 rounded-3xl border border-line bg-surface p-4 sm:p-8" aria-labelledby="instagram" data-instagram={post}>
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<h2 id="instagram" class="text-2xl">En Instagram</h2>
 		<p class="flex items-center gap-2 text-sm text-muted" hidden data-instagram-stats>
@@ -20,12 +20,23 @@ const permalink = `https://www.instagram.com/p/${post}/`;
 			</span>
 		</p>
 	</div>
-	<blockquote class="instagram-media mx-auto mt-6 w-full max-w-[540px]" data-instgrm-permalink={permalink} data-instgrm-version="14">
-		<a href={permalink} target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4">
-			Ver la publicación en Instagram
-		</a>
-	</blockquote>
+	<div class="mx-auto mt-6 max-w-[540px]">
+		<blockquote class="instagram-media" data-instgrm-permalink={permalink} data-instgrm-version="14">
+			<a href={permalink} target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4">
+				Ver la publicación en Instagram
+			</a>
+		</blockquote>
+	</div>
 </section>
+
+<style is:global>
+	/* `embed.js` cambia el `blockquote` por un iframe con ancho mínimo y márgenes en línea. */
+	[data-instagram] iframe {
+		width: 100% !important;
+		min-width: 0 !important;
+		margin: 0 !important;
+	}
+</style>
 
 <script>
 	const root = document.querySelector<HTMLElement>('[data-instagram]');
