@@ -12,13 +12,13 @@ import { NAV_LINKS, SITE_TITLE, SOCIAL_LINKS } from '../consts';
 			<span class="font-display text-xl font-medium tracking-tight text-ink">{SITE_TITLE}</span>
 		</a>
 
-		<ul class="hidden items-center gap-8 md:flex">
+		<ul class="hidden items-center gap-8 lg:flex">
 			{
 				NAV_LINKS.map((link) => (
 					<li>
 						<HeaderLink
 							href={link.href}
-							class="py-2 after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
+							class="py-2 text-sm after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
 						>
 							{link.label}
 						</HeaderLink>
@@ -27,7 +27,7 @@ import { NAV_LINKS, SITE_TITLE, SOCIAL_LINKS } from '../consts';
 			}
 		</ul>
 
-		<div class="hidden items-center gap-1 md:flex">
+		<div class="hidden items-center gap-1 lg:flex">
 			{
 				SOCIAL_LINKS.map((social) => (
 					<a
@@ -45,7 +45,7 @@ import { NAV_LINKS, SITE_TITLE, SOCIAL_LINKS } from '../consts';
 
 		<button
 			type="button"
-			class="-mr-2 inline-flex items-center justify-center rounded-full p-2 text-ink transition-colors hover:bg-sand md:hidden"
+			class="-mr-2 inline-flex items-center justify-center rounded-full p-2 text-ink transition-colors hover:bg-sand lg:hidden"
 			aria-controls="mobile-menu"
 			aria-expanded="false"
 			data-menu-toggle
@@ -58,7 +58,7 @@ import { NAV_LINKS, SITE_TITLE, SOCIAL_LINKS } from '../consts';
 		</button>
 	</nav>
 
-	<div id="mobile-menu" class="hidden border-t border-line/70 md:hidden">
+	<div id="mobile-menu" class="hidden border-t border-line/70 lg:hidden">
 		<ul class="container-page flex flex-col py-3">
 			{
 				NAV_LINKS.map((link) => (
@@ -109,7 +109,7 @@ import { NAV_LINKS, SITE_TITLE, SOCIAL_LINKS } from '../consts';
 				toggle.focus();
 			}
 		});
-		matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+		matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
 			if (event.matches) setOpen(false);
 		});
 	}
