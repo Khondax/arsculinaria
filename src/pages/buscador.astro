@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import FormattedDate from '../components/FormattedDate.astro';
-import Logo from '../components/Logo.astro';
 import PageHeader from '../components/PageHeader.astro';
+import Plate from '../components/Plate.astro';
 import PriceLevel from '../components/PriceLevel.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { formatCategory, getCategories, getReviews, normalizeCategory, priceLevel, reviewScore } from '../lib/content';
@@ -146,9 +146,7 @@ const fieldClass =
 											class="size-full object-cover transition-transform duration-500 group-hover:scale-105"
 										/>
 									) : (
-										<div class="grid size-full place-items-center">
-											<Logo class="size-7 opacity-40" />
-										</div>
+										<Plate score={score} mini />
 									)}
 								</div>
 								<div class="min-w-0 flex-1">

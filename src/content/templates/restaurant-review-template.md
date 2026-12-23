@@ -8,7 +8,7 @@ Usa esta plantilla como base para crear nuevas reseñas. La idea es copiar este 
 - Mantén `title`, `description`, `address`, `locality` y `pubDate` siempre informados.
 - Usa `visitDate` para reflejar cuándo fuiste realmente al restaurante.
 - La `description` debe resumir el restaurante en una frase breve y útil para SEO.
-- `image` debe apuntar a la imagen principal o hero de la reseña. Guarda las imágenes en `src/assets/images/reviews/<slug>/` y enlázalas con rutas relativas para que Astro las optimice.
+- `image` debe apuntar a la imagen principal o hero de la reseña. Guarda las imágenes en `src/assets/images/reviews/<slug>/` y enlázalas con rutas relativas para que Astro las optimice. Si no hay foto, quita la línea: saldrá el plato con la nota.
 - `categoryArray` debe incluir etiquetas cortas y consistentes, por ejemplo `['brasa', 'producto', 'tradicional']`.
 - Las puntuaciones en `rating` deben estar entre `1` y `10`.
 - Añade imágenes con `alt` descriptivo, evitando textos genéricos como "foto 1".

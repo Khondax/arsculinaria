@@ -2,6 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import FormattedDate from '../components/FormattedDate.astro';
+import Plate from '../components/Plate.astro';
 import PriceLevel from '../components/PriceLevel.astro';
 import BaseLayout from './BaseLayout.astro';
 import { formatCategory, formatPrice } from '../lib/content';
@@ -13,7 +14,10 @@ interface Props {
 	pubDate: Date;
 	updatedDate?: Date;
 	visitDate?: Date;
+	/** Sin imagen, la cabecera lleva el plato. */
 	image?: ImageMetadata;
+	/** Nota media de 1 a 10, para el plato. */
+	score?: number;
 	averagePrice?: number;
 	/** Se enlazan a su página en `/categorias`. */
 	categories?: string[];
@@ -32,6 +36,7 @@ const {
 	updatedDate,
 	visitDate,
 	image,
+	score,
 	averagePrice,
 	categories = [],
 	badges = [],
@@ -98,7 +103,7 @@ const hasAside = Astro.slots.has('aside');
 		</header>
 
 		{
-			image && (
+			image ? (
 				<figure class="container-page mt-12 md:mt-16">
 					<Image
 						src={image}
@@ -110,6 +115,12 @@ const hasAside = Astro.slots.has('aside');
 						class="aspect-[16/9] w-full rounded-3xl object-cover md:aspect-[2/1]"
 					/>
 				</figure>
+			) : (
+				<div class="container-page mt-12 md:mt-16">
+					<div class="aspect-[2/1] rounded-3xl bg-sand ring-1 ring-ink/5 ring-inset md:aspect-[3/1]">
+						<Plate score={score} />
+					</div>
+				</div>
 			)
 		}
 

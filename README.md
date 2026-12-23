@@ -81,7 +81,7 @@ description: 'Una frase que resuma la experiencia.'
 address: 'Paseo Marítimo, 15'
 locality: 'Gran Canaria'
 pubDate: '2025-10-10'
-image: '../../assets/images/restaurants/casa-romantica.jpg' # opcional, ruta relativa
+image: '../../assets/images/restaurants/casa-romantica.jpg' # opcional, ruta relativa; sin foto sale «el plato»
 rating:                                                     # opcional, de 1 a 10
   food: 9
   service: 9
@@ -96,8 +96,9 @@ Campos opcionales:
 
 - `visitDate`, `updatedDate` y `averagePrice` (€ por persona, se muestra como rango de € a €€€€).
 - `categoryArray`: alimenta el buscador y las páginas de `/categorias`.
-- `important`: sale en «Destacadas». `favorite`: sale en el carrusel de favoritos. `trending`: etiqueta «Tendencia».
-- `rating`: la ficha muestra cada aspecto, la media y un veredicto. La media aparece en tarjetas y buscador.
+- `important`: sale en «Destacadas» (las 4 más recientes). `favorite`: sale en el carrusel de favoritos. `trending`: etiqueta «Tendencia».
+- `rating`: la ficha muestra cada aspecto, la media y un veredicto. La media aparece en tarjetas y buscador,
+  y en «el plato» (`src/components/Plate.astro`), la imagen de lo que no tiene foto: su borde se recorre según la nota.
 - `coordinates` (`lat`, `lng`): sitúa la reseña en el mapa del buscador.
 - `restaurantLinks` (`website`, `reservations`, `menu`, `instagram`, `googleMaps`) y `anecdote`.
 - `instagramPostId`: el código tras `/p/` en la URL de la publicación. Incrusta la publicación y, si
