@@ -44,7 +44,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 
 	{
 		data.anecdote && (
-			<aside slot="lead" class="mb-12 rounded-2xl bg-accent-soft px-6 py-5">
+			<aside slot="lead" class="mb-8 rounded-2xl bg-accent-soft lg:mb-12 px-6 py-5">
 				<p class="eyebrow">Anécdota</p>
 				<p class="mt-2 font-display text-xl leading-relaxed text-ink italic">{data.anecdote}</p>
 			</aside>

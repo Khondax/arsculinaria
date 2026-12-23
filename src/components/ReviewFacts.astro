@@ -10,7 +10,7 @@ interface Props {
 	data: Review['data'];
 }
 
-const { title, locality, address, visitDate, averagePrice, rating, restaurantLinks: links } = Astro.props.data;
+const { locality, address, visitDate, averagePrice, rating, restaurantLinks: links } = Astro.props.data;
 
 const average = rating && ratingAverage(rating);
 
@@ -22,7 +22,7 @@ const linkButtons = [
 ].filter((link): link is { href: string; label: string } => Boolean(link));
 ---
 
-<section class="rounded-3xl border border-line bg-surface p-6" aria-labelledby="ficha">
+<section class="rounded-3xl border border-line bg-surface p-5 sm:p-6" aria-labelledby="ficha">
 	<h2 id="ficha" class="eyebrow font-sans">Ficha</h2>
 
 	{
@@ -38,12 +38,8 @@ const linkButtons = [
 		)
 	}
 
-	<dl class="mt-5 space-y-4 text-[0.95rem]">
-		<div>
-			<dt class="text-xs font-medium tracking-wide text-muted uppercase">Restaurante</dt>
-			<dd class="mt-0.5 font-medium text-ink">{title}</dd>
-		</div>
-		<div>
+	<dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 text-[0.95rem] lg:grid-cols-1">
+		<div class="col-span-2 lg:col-span-1">
 			<dt class="text-xs font-medium tracking-wide text-muted uppercase">Dirección</dt>
 			<dd class="mt-0.5 text-ink-soft">{address}, {locality}</dd>
 		</div>
@@ -52,7 +48,7 @@ const linkButtons = [
 				<div>
 					<dt class="text-xs font-medium tracking-wide text-muted uppercase">Visitado</dt>
 					<dd class="mt-0.5 text-ink-soft">
-						<FormattedDate date={visitDate} />
+						<FormattedDate date={visitDate} month="short" />
 					</dd>
 				</div>
 			)
@@ -61,9 +57,9 @@ const linkButtons = [
 			averagePrice && (
 				<div>
 					<dt class="text-xs font-medium tracking-wide text-muted uppercase">Precio medio</dt>
-					<dd class="mt-0.5 flex items-baseline gap-2 text-ink-soft">
+					<dd class="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-ink-soft">
 						{formatPrice(averagePrice)} por persona
-						<span aria-hidden="true" class="ml-auto text-sm text-accent">
+						<span aria-hidden="true" class="text-sm text-accent lg:ml-auto">
 							<PriceLevel price={averagePrice} />
 						</span>
 					</dd>
@@ -72,7 +68,7 @@ const linkButtons = [
 		}
 		{
 			links?.website && (
-				<div>
+				<div class="col-span-2 min-w-0 lg:col-span-1">
 					<dt class="text-xs font-medium tracking-wide text-muted uppercase">Web</dt>
 					<dd class="mt-0.5 truncate">
 						<a
@@ -93,7 +89,7 @@ const linkButtons = [
 		rating && (
 			<div class="mt-6 border-t border-line pt-5">
 				<h3 class="text-xs font-medium tracking-wide text-muted uppercase font-sans">Puntuaciones</h3>
-				<dl class="mt-4 space-y-3.5">
+				<dl class="mt-4 grid grid-cols-2 gap-x-6 gap-y-3.5 lg:grid-cols-1">
 					{RATING_ASPECTS.map(({ key, label }) => (
 						<div>
 							<div class="flex justify-between text-sm">
