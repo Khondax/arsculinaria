@@ -1,0 +1,51 @@
+---
+// El plato del logo como imagen de lo que no tiene foto propia. El borde terracota se recorre según
+// la nota sobre 10, que va escrita en el centro; sin nota queda el plato vacío.
+// Ocupa todo su contenedor, que pone el fondo y el tamaño.
+import { formatScore } from '../lib/rating';
+
+interface Props {
+	/** Nota media de 1 a 10. */
+	score?: number;
+	/** Miniatura: solo el borde, sin cifra. La nota debe leerse al lado. */
+	mini?: boolean;
+	class?: string;
+}
+
+const { score, mini = false, class: className } = Astro.props;
+
+const center = mini ? { cx: 50, cy: 50 } : { cx: 150, cy: 100 };
+const rim = { ...center, r: mini ? 34 : 78, 'stroke-width': mini ? 8 : 5 };
+const label = score !== undefined && !mini ? `Nota: ${formatScore(score)}/10` : undefined;
+---
+
+<svg
+	viewBox={mini ? '0 0 100 100' : '0 0 300 200'}
+	class:list={['size-full', className]}
+	role={label ? 'img' : undefined}
+	aria-label={label}
+	aria-hidden={label ? undefined : 'true'}
+>
+	<circle {...rim} fill="var(--color-surface)" stroke="var(--color-line)"></circle>
+	{!mini && <circle {...center} r="54" fill="none" stroke="var(--color-line)" stroke-width="1.5" />}
+	{
+		score !== undefined && (
+			<circle
+				{...rim}
+				fill="none"
+				stroke="var(--color-accent)"
+				stroke-linecap={mini ? 'butt' : 'round'}
+				pathLength="10"
+				stroke-dasharray={`${score} 10`}
+				transform={`rotate(-90 ${center.cx} ${center.cy})`}
+			/>
+		)
+	}
+	{
+		label && (
+			<text x="150" y="115" text-anchor="middle" font-size="44" class="fill-ink font-display">
+				{formatScore(score!)}
+			</text>
+		)
+	}
+</svg>

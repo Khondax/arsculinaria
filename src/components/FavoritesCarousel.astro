@@ -8,7 +8,7 @@
  * Sin JS se ve la primera favorita y la lista enlaza a cada reseña.
  */
 import { Image } from 'astro:assets';
-import Logo from './Logo.astro';
+import Plate from './Plate.astro';
 import PostCard from './PostCard.astro';
 import { formatCategory, reviewCardProps, reviewScore, type Review } from '../lib/content';
 import { formatScore } from '../lib/rating';
@@ -64,9 +64,7 @@ const { favorites } = Astro.props;
 											{image ? (
 												<Image src={image} alt="" width={160} height={128} class="size-full object-cover" />
 											) : (
-												<div class="grid size-full place-items-center">
-													<Logo class="size-6 opacity-40" />
-												</div>
+												<Plate score={score} mini />
 											)}
 										</div>
 										<div class="min-w-0 flex-1">

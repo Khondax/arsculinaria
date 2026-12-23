@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import Logo from '../../components/Logo.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import Plate from '../../components/Plate.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatCategory, getSuggestions } from '../../lib/content';
 
@@ -48,9 +48,7 @@ const LINK_LABELS = {
 												class="absolute inset-0 size-full object-cover"
 											/>
 										) : (
-											<div class="grid size-full place-items-center">
-												<Logo class="size-12 opacity-40" />
-											</div>
+											<Plate class="absolute inset-0" />
 										)}
 										{data.priority && (
 											<p class="absolute top-3 left-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold tracking-wide text-paper uppercase">

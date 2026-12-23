@@ -6,7 +6,7 @@ import PostCard from '../../components/PostCard.astro';
 import ReviewFacts from '../../components/ReviewFacts.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 import PostLayout from '../../layouts/PostLayout.astro';
-import { getRelatedReviews, getReviews, reviewCardProps, type Review } from '../../lib/content';
+import { getRelatedReviews, getReviews, reviewCardProps, reviewScore, type Review } from '../../lib/content';
 
 export const getStaticPaths = (async () => {
 	const reviews = await getReviews();
@@ -35,6 +35,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 	pubDate={data.pubDate}
 	updatedDate={data.updatedDate}
 	image={data.image}
+	score={reviewScore(review)}
 	categories={data.categoryArray}
 	badges={badges}
 	back={{ href: '/reviews', label: 'Todas las reseñas' }}
@@ -43,7 +44,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).href;
 
 	{
 		data.anecdote && (
-			<aside slot="lead" class="mb-12 rounded-2xl bg-accent-soft px-6 py-5">
+			<aside slot="lead" class="mb-8 rounded-2xl bg-accent-soft lg:mb-12 px-6 py-5">
 				<p class="eyebrow">Anécdota</p>
 				<p class="mt-2 font-display text-xl leading-relaxed text-ink italic">{data.anecdote}</p>
 			</aside>
