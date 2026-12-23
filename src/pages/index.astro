@@ -3,67 +3,60 @@ import { Image } from 'astro:assets';
 import FavoritesCarousel from '../components/FavoritesCarousel.astro';
 import PostCard from '../components/PostCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getRecipes, getReviews, reviewCardProps } from '../lib/content';
+import { getReviews, reviewCardProps } from '../lib/content';
 import aboutPhoto from '../assets/images/nosotros.jpg';
 
-const MAX_FEATURED = 10;
+const MAX_FEATURED = 4;
 const MAX_LATEST = 3;
 
 const reviews = await getReviews();
-const recipes = await getRecipes();
 
-// Las 10 destacadas más recientes; si no hay ninguna marcada, las más recientes.
+// Las destacadas más recientes; si no hay ninguna marcada, las más recientes.
 const important = reviews.filter((review) => review.data.important);
 const featured = (important.length > 0 ? important : reviews).slice(0, MAX_FEATURED);
 const [lead, ...restFeatured] = featured;
-const latest = reviews.filter((review) => !featured.includes(review)).slice(0, MAX_LATEST);
 const favorites = reviews.filter((review) => review.data.favorite);
-
-const oldest = reviews.at(-1);
-const stats = [
-	{ value: reviews.length, label: reviews.length === 1 ? 'reseña' : 'reseñas' },
-	{ value: recipes.length, label: recipes.length === 1 ? 'receta' : 'recetas' },
-	...(oldest ? [{ value: oldest.data.pubDate.getFullYear(), label: 'reseñando desde' }] : []),
-];
+// Las últimas que no salen ya en la portada.
+const latest = reviews.filter((review) => !featured.includes(review) && !favorites.includes(review)).slice(0, MAX_LATEST);
 ---
 
 <BaseLayout>
 	<!-- Hero -->
-	<section class="container-page pt-16 pb-20 md:pt-28 md:pb-28">
-		<p class="eyebrow">Diario gastronómico · Gran Canaria</p>
-		<h1 class="mt-6 max-w-4xl text-5xl leading-[1.02] sm:text-6xl md:text-7xl lg:text-8xl">
-			Bienvenidos a <em class="font-normal text-accent italic">nuestra mesa</em>
-		</h1>
-		<p class="mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl">
-			Somos Miguel y Lucía. Aquí guardamos los restaurantes que vamos probando, con lo que más nos gustó
-			y lo que no, para que podáis disfrutarlos tanto como nosotros.
-		</p>
+	<section class="container-page grid gap-10 pt-10 pb-20 md:grid-cols-[1.2fr_1fr] md:items-center md:gap-8 md:pt-14 md:pb-24 lg:gap-12">
+		<div>
+			<p class="eyebrow">Diario gastronómico · Gran Canaria</p>
+			<h1 class="mt-6 text-5xl leading-[1.02] sm:text-6xl md:text-5xl lg:text-[5rem]">
+				Bienvenidos a <em class="font-normal text-accent italic">nuestra mesa</em>
+			</h1>
+			<p class="mt-8 max-w-xl text-lg leading-relaxed text-muted md:text-xl">
+				Somos Miguel y Lucía. Aquí guardamos los restaurantes que vamos probando, con lo que más nos gustó
+				y lo que no, para que podáis disfrutarlos tanto como nosotros.
+			</p>
 
-		<div class="mt-10 flex flex-wrap items-center gap-3">
-			<a
-				href="/reviews"
-				class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent"
-			>
-				Ver todas las reseñas
-			</a>
-			<a
-				href="/buscador"
-				class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
-			>
-				Buscar un sitio
-			</a>
+			<div class="mt-10 flex flex-wrap items-center gap-3">
+				<a
+					href="/reviews"
+					class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-accent"
+				>
+					Ver todas las reseñas
+				</a>
+				<a
+					href="/buscador"
+					class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-ink"
+				>
+					Buscar un sitio
+				</a>
+			</div>
 		</div>
-
-		<dl class="mt-16 flex flex-wrap gap-x-12 gap-y-6 border-t border-line pt-8">
-			{
-				stats.map((stat) => (
-					<div class="flex flex-col-reverse">
-						<dt class="text-sm text-muted">{stat.label}</dt>
-						<dd class="font-display text-4xl text-ink">{stat.value}</dd>
-					</div>
-				))
-			}
-		</dl>
+		<Image
+			src={aboutPhoto}
+			alt="Miguel y Lucía brindando con vino tinto en un restaurante"
+			widths={[480, 720, 960, 1200]}
+			sizes="(min-width: 72rem) 30rem, (min-width: 48rem) 45vw, 100vw"
+			loading="eager"
+			fetchpriority="high"
+			class="aspect-[4/3] w-full rounded-3xl object-cover md:aspect-[4/5]"
+		/>
 	</section>
 
 	<!-- Destacadas -->
@@ -83,7 +76,6 @@ const stats = [
 					<PostCard
 						{...reviewCardProps(lead)}
 						variant="feature"
-						priority
 					/>
 				</div>
 
@@ -138,20 +130,13 @@ const stats = [
 
 	<!-- Sobre nosotros -->
 	<section class="container-page mt-28">
-		<div class="grid overflow-hidden rounded-3xl bg-ink text-paper md:grid-cols-2">
-			<div class="relative aspect-[4/3] md:aspect-auto md:min-h-[28rem]">
-				<Image
-					src={aboutPhoto}
-					alt="Miguel y Lucía brindando con vino tinto en un restaurante"
-					widths={[480, 720, 960]}
-					sizes="(min-width: 768px) 50vw, 100vw"
-					class="absolute inset-0 size-full object-cover"
-				/>
-			</div>
-			<div class="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+		<div class="grid gap-8 rounded-3xl bg-ink p-8 text-paper sm:p-12 md:grid-cols-2 md:items-end lg:gap-16 lg:p-16">
+			<div>
 				<p class="eyebrow text-accent-soft">Quiénes somos</p>
 				<h2 class="mt-4 text-4xl text-paper md:text-5xl">Más de 440 sitios en nuestra lista</h2>
-				<p class="mt-6 leading-relaxed text-paper/75">
+			</div>
+			<div>
+				<p class="leading-relaxed text-paper/75">
 					No somos críticos gastronómicos ni lo pretendemos. Solo queremos llevar un diario sencillo de los
 					sitios que probamos y compartirlo con quien le sirva.
 				</p>
