@@ -116,7 +116,8 @@ const hasAside = Astro.slots.has('aside');
 					/>
 				</figure>
 			) : (
-				<div class="container-page mt-12 md:mt-16">
+				// Con nota, por debajo de `lg` la ficha va justo después y ya la muestra.
+				<div class:list={['container-page mt-12 md:mt-16', score !== undefined && 'max-lg:hidden']}>
 					<div class="aspect-[2/1] rounded-3xl bg-sand ring-1 ring-ink/5 ring-inset md:aspect-[3/1]">
 						<Plate score={score} />
 					</div>
